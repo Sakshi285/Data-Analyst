@@ -1,43 +1,39 @@
-# Store Annual Report — Excel Sales & Customer Analytics Dashboard
+# Bike Sales Customer Segmentation & Dashboard (Excel)
 
 ## Project Overview
-An end-to-end retail data analysis and interactive dashboard project built in **Microsoft Excel** to evaluate store sales performance, customer demographics, order fulfillment, and sales channel efficiency across **31,047 orders** totaling **₹2.12 Crore (₹21,176,377)** in revenue.
+An end-to-end customer segmentation and sales conversion analysis built in **Microsoft Excel** to identify demographic, income, and commuting patterns that influence bike purchases across **1,000 unique customer records** spanning **North America**, **Europe**, and **Pacific** regions.
 
-![Store Annual Report Dashboard](dashboard_preview.png)
-
----
-
-## Key Business Metrics 
-* **Total Revenue:** ₹21,176,377
-* **Total Orders:** 31,047
-* **Delivery Success Rate:** 92.25% (28,641 Delivered | 1,045 Returned | 844 Cancelled | 517 Refunded)
-* **Peak Sales Month:** March (₹1,928,066 across 2,819 orders)
-* **Top Performing Channel:** Amazon (35.48% of total orders)
-* **Primary Customer Segment:** Women (69.42% of orders; ₹13,562,773 in revenue) and Adults (50.06% of orders)
+![Bike Sales Dashboard](dashboard_preview.png)
 
 ---
 
-## Dataset & Workbook Structure
-The workbook (`Store_Data_Analysis.xlsx`) is organized into raw data, analytical pivot tables, and an executive dashboard:
-* **`DataSet`:** Cleaned transactional dataset containing order IDs, customer demographics (`Gender`, `Age`, `Age Group`), order dates/months, order statuses, sales channels, shipping states, and order amounts.
-* **`Report`:** Interactive executive dashboard consolidating KPIs, charts, and slicers for dynamic filtering.
-* **`Orders Vs Sales`:** Monthly trend analysis comparing order volume against total revenue from January to December.
-* **`Order Vs Channels`:** Channel share breakdown across Amazon, Myntra, Flipkart, Ajio, Nalli, Meesho, and Others.
-* **`Age group Vs Gender` & `Men Vs Women`:** Demographic segmentation by age group (`Adult`, `Teenager`, `Senior`) and gender contribution to total sales.
-* **`Order Status`:** Fulfillment breakdown across Delivered, Returned, Cancelled, and Refunded orders.
-* **`Top 5 States`:** Geographic revenue leaders led by Maharashtra, Karnataka, Uttar Pradesh, Telangana, and Tamil Nadu.
+## Key Business Metrics
+* **Total Cleaned Customer Records:** 1,000 (deduplicated from 1,026 raw entries)
+* **Overall Bike Purchase Conversion Rate:** 48.1% (481 Buyers | 519 Non-Buyers)
+* **Average Annual Income:** $56,360 overall ($57,963 for Bike Buyers vs. $54,875 for Non-Buyers)
+* **Highest-Converting Age Group:** Middle Age (31–54 years), accounting for 70.1% of the customer base and a 54.6% purchase rate
+* **Top Commute Distance Segment:** Short-to-moderate commuters (`0–1 Miles` at 200 buyers / 54.6% conversion, and `2–5 Miles` at 58.6% conversion)
+* **Regional Distribution:** North America (508 customers), Europe (300 customers), Pacific (192 customers)
 
 ---
 
-## Key Insights & Business Recommendations
-1. **Focus Marketing on Core Demographics:** Women generate ~69% of order volume and ₹13.56M in revenue, with Adult women (34.59%) forming the single largest buyer segment. Targeted seasonal campaigns should prioritize this group.
-2. **Optimize Top Sales Channels:** **Amazon (35.48%)**, **Myntra (23.36%)**, and **Flipkart (21.59%)** drive over 80% of total orders. Inventory allocation and promotional budgets should be weighted toward these three marketplaces.
-3. **Address Q4 Sales Dip:** Order volume and revenue peak in Q1 (January–March) and gradually soften toward Q4 (October–December). Introducing festive-season bundles and targeted Q4 retention offers can help smooth year-end revenue.
-4. **Prioritize High-Value States:** **Maharashtra (₹2.99M)**, **Karnataka (₹2.65M)**, and **Uttar Pradesh (₹2.10M)** lead regional revenue, making them prime candidates for faster fulfillment hubs and regional ad spend.
+## Workbook Structure
+The workbook (`Bike Sales.xlsx`) follows a clean raw-to-dashboard pipeline across four worksheets:
+* **`bike_buyers`:** Raw transactional/customer dataset (1,026 rows, 13 columns) containing customer demographics, income, children, education, occupation, home ownership, cars owned, commute distance, region, age, and bike purchase status.
+* **`Working Sheet`:** Cleaned and transformed dataset (1,000 deduplicated records, 14 columns) with standardized text labels (`M`/`F` → `Male`/`Female`, `M`/`S` → `Married`/`Single`, `10+ Miles` → `More than 10 Miles`) and engineered `Age Brackets` (`Adolescent`, `Middle Age`, `Old`).
+* **`Pivot Table`:** Multi-dimensional summary tables analyzing average income by gender and purchase status, customer age bracket distribution, and commute distance vs. bike purchase behavior.
+* **`Dashboard`:** Executive visual dashboard combining Pivot Charts (Average Income by Gender & Purchase, Customer Age Brackets, Customer Commute Distance) with interactive slicers (`Marital Status`, `Region`, `Education`) for dynamic filtering.
 
 ---
 
-## Tools & Excel Techniques Used
-* **Data Cleaning & Feature Engineering:** Standardized order dates into months, categorized customer ages into `Teenager`, `Adult`, and `Senior` groups, and validated transactional records.
-* **Data Modeling & Aggregation:** Built multi-dimensional Pivot Tables and Pivot Charts across 6 analytical views.
-* **Interactive Reporting:** Designed a unified dashboard (`Report`) equipped with interactive slicers for self-service exploration.
+## Key Insights & Recommendations
+1. **Target Middle-Aged Buyers (31–54):** Middle-aged customers represent ~80% of all bike buyers (383 of 481 purchases) and convert at 54.6%, compared to 35.5% for Adolescents and 31.2% for Older customers. Marketing campaigns should prioritize commuter and lifestyle messaging tailored to this age bracket.
+2. **Focus on Short-to-Moderate Commuters (≤ 5 Miles):** Purchase intent drops sharply once commutes exceed 5 miles (from 58.6% at `2–5 Miles` down to 29.7% at `More than 10 Miles`). Local promotions near residential hubs within a 5-mile radius of workplaces or transit stations offer the highest conversion potential.
+3. **Leverage Higher-Income Segments:** Across both genders, bike buyers earn higher average incomes than non-buyers ($60,124 vs. $56,208 for men; $55,774 vs. $53,440 for women), indicating strong responsiveness to mid-to-premium bike models and financing options.
+
+---
+
+## Excel Skills & Techniques Demonstrated
+* **Data Cleaning:** Removed 26 duplicate customer records using Excel's Remove Duplicates tool and standardized categorical abbreviations via Find & Replace.
+* **Feature Engineering:** Created customer `Age Brackets` using nested `IF` logic (`Adolescent` < 31, `Middle Age` 31–54, `Old` ≥ 55) and formatted currency fields.
+* **Interactive Reporting:** Built Pivot Tables, Pivot Charts, and connected Slicers (`Marital Status`, `Region`, `Education`) across dashboard visuals.
